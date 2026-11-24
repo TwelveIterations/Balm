@@ -16,9 +16,6 @@ public class ConfigPropertyBuilder {
     protected String comment = "";
     protected boolean synced;
     protected @Nullable Identifier customControl;
-    protected @Nullable Object customControlOptions;
-    protected @Nullable Class<? extends ConfigValidator<?>> validatorClass;
-    protected @Nullable Class<? extends ConfigValidator<?>> collectionValidatorClass;
     protected @Nullable ConfigValidator<?> validator;
     protected @Nullable ConfigValidator<?> collectionValidator;
 
@@ -45,37 +42,34 @@ public class ConfigPropertyBuilder {
     }
 
     public ConfigPropertyBuilder customControl(Identifier customControlId) {
-        return customControl(customControlId, null);
-    }
-
-    public ConfigPropertyBuilder customControl(Identifier customControlId, @Nullable Object options) {
         this.customControl = customControlId;
-        this.customControlOptions = options;
         return this;
     }
 
     public ConfigPropertyBuilder validateWith(Class<? extends ConfigValidator<?>> validatorClass) {
-        this.validatorClass = validatorClass;
-        this.validator = null;
-        return this;
+        return validateWith(createValidator(validatorClass));
     }
 
     public ConfigPropertyBuilder validateCollectionWith(Class<? extends ConfigValidator<?>> validatorClass) {
-        this.collectionValidatorClass = validatorClass;
-        this.collectionValidator = null;
-        return this;
+        return validateCollectionWith(createValidator(validatorClass));
     }
 
     public ConfigPropertyBuilder validateWith(ConfigValidator<?> validator) {
         this.validator = validator;
-        this.validatorClass = null;
         return this;
     }
 
     public ConfigPropertyBuilder validateCollectionWith(ConfigValidator<?> validator) {
         this.collectionValidator = validator;
-        this.collectionValidatorClass = null;
         return this;
+    }
+
+    private static ConfigValidator<?> createValidator(Class<? extends ConfigValidator<?>> validatorClass) {
+        try {
+            return validatorClass.getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("Config validator " + validatorClass.getName() + " must have a public no-arg constructor", e);
+        }
     }
 
     public BooleanConfigProperty boolOf(boolean defaultValue) {
