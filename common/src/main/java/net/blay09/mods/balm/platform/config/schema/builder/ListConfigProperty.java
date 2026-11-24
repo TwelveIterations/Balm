@@ -27,9 +27,7 @@ public class ListConfigProperty<T> extends AbstractConfigProperty<List<T>> imple
         this.defaultValue = defaultValue;
         this.codec = PrimitiveConfigCodecs.codec(nestedType).listOf();
         this.streamCodec = ByteBufCodecs.collection(ArrayList::new, PrimitiveConfigCodecs.streamCodec(nestedType));
-        this.listValidator = parent.collectionValidator != null
-                ? (ConfigValidator<List<T>>) parent.collectionValidator
-                : createValidator(parent.collectionValidatorClass);
+        this.listValidator = (ConfigValidator<List<T>>) parent.collectionValidator;
         validateValue(defaultValue).getOrThrow();
     }
 

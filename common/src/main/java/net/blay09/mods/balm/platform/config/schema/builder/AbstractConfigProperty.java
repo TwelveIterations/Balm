@@ -16,7 +16,6 @@ public abstract class AbstractConfigProperty<T> implements ConfiguredProperty<T>
     private final String comment;
     private final boolean synced;
     private final @Nullable Identifier customControl;
-    private final @Nullable Object customControlOptions;
     protected final @Nullable ConfigValidator<?> validator;
 
     public AbstractConfigProperty(ConfigPropertyBuilder parent) {
@@ -26,21 +25,7 @@ public abstract class AbstractConfigProperty<T> implements ConfiguredProperty<T>
         comment = parent.comment;
         synced = parent.synced;
         customControl = parent.customControl;
-        customControlOptions = parent.customControlOptions;
-        validator = parent.validator != null ? parent.validator : createValidator(parent.validatorClass);
-    }
-
-    @SuppressWarnings("unchecked")
-    protected static <T> @Nullable ConfigValidator<T> createValidator(@Nullable Class<? extends ConfigValidator<?>> validatorClass) {
-        if (validatorClass == null) {
-            return null;
-        }
-
-        try {
-            return (ConfigValidator<T>) validatorClass.getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalArgumentException("Config validator " + validatorClass.getName() + " must have a public no-arg constructor", e);
-        }
+        validator = parent.validator;
     }
 
     @Override
@@ -71,11 +56,6 @@ public abstract class AbstractConfigProperty<T> implements ConfiguredProperty<T>
     @Override
     public Optional<Identifier> customControl() {
         return Optional.ofNullable(customControl);
-    }
-
-    @Override
-    public Optional<Object> customControlOptions() {
-        return Optional.ofNullable(customControlOptions);
     }
 
     @Override

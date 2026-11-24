@@ -28,9 +28,7 @@ public class SetConfigProperty<T> extends AbstractConfigProperty<Set<T>> impleme
         this.defaultValue = defaultValue;
         this.codec = PrimitiveConfigCodecs.codec(nestedType).listOf();
         this.streamCodec = ByteBufCodecs.collection(ArrayList::new, PrimitiveConfigCodecs.streamCodec(nestedType));
-        this.setValidator = parent.collectionValidator != null
-                ? (ConfigValidator<Set<T>>) parent.collectionValidator
-                : createValidator(parent.collectionValidatorClass);
+        this.setValidator = (ConfigValidator<Set<T>>) parent.collectionValidator;
         validateValue(defaultValue).getOrThrow();
     }
 
