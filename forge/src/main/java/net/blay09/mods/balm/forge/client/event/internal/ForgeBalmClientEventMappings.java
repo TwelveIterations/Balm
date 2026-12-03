@@ -73,15 +73,15 @@ public class ForgeBalmClientEventMappings extends ForgeBalmEventMappings {
         });
         bindCancelable(RenderCallback.Hand.EVENT, RenderHandEvent.BUS, (event, it) -> !it.shouldRender(event.getHand(), event.getItemStack(), event.getSwingProgress()));
 
-        bindSimple(ClientInputCallback.Keyboard.EVENT, InputEvent.Key.BUS, (event, it) -> it.handle(event.getKey(), event.getKeycode(), event.getAction(), event.getModifiers()));
+        bindSimple(ClientInputCallback.Keyboard.EVENT, InputEvent.Key.BUS, (event, it) -> it.handle(event.getKey(), event.getInfo().keycode(), event.getAction(), event.getModifiers()));
 
-        bindCancelable(ClientItemCallback.Use.EVENT, InputEvent.InteractionKeyMappingTriggered.BUS, (event, it) -> {
-            if (event.isUseItem() && Minecraft.getInstance().player != null) {
+        bindCancelable(ClientItemCallback.Use.EVENT, InputEvent.InteractionKeyMappingTriggered.UseItem.BUS, (event, it) -> {
+            if (Minecraft.getInstance().player != null) {
                 final var result = it.beforeUse(Minecraft.getInstance().player, event.getHand());
                 final var interactionResult = result.interactionResult().orElse(null);
                 if (interactionResult != null) {
                     event.setSwingHand(interactionResult instanceof InteractionResult.Success success
-                            && success.swingSource() == InteractionResult.SwingSource.CLIENT);
+                            && success.swingSource() == InteractionResult.SwingSource.PREDICTED);
                     return true;
                 }
             }

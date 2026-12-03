@@ -23,7 +23,7 @@ public record ForgeBiomeModificationBuilder(
         final var server = Balm.platform().server();
         if (server != null) {
             final var placedFeatures = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
-            builder.getGenerationSettings().addFeature(step, placedFeatures.getOrThrow(placedFeature));
+            builder.generationSettings().addFeature(step, placedFeatures.getOrThrow(placedFeature));
         } else {
             logger.error("Failed to add feature {} to biome, no server is available", placedFeature);
         }
@@ -31,11 +31,11 @@ public record ForgeBiomeModificationBuilder(
 
     @Override
     public void addSpawn(MobCategory spawnGroup, MobSpawnSettings.SpawnerData spawnEntry, int weight) {
-        builder.getMobSpawnSettings().addSpawn(spawnGroup, weight, spawnEntry);
+        throw new UnsupportedOperationException("Mob spawn modification is not supported on Forge.");
     }
 
     @Override
     public void setSpawnCost(EntityType<?> entityType, double mass, double gravityLimit) {
-        builder.getMobSpawnSettings().addMobCharge(entityType, mass, gravityLimit);
+        throw new UnsupportedOperationException("Mob spawn modification is not supported on Forge.");
     }
 }

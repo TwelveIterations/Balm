@@ -63,7 +63,12 @@ public class ForgeBalmEventMappings {
         ServerLifecycleCallback.Reloading.EVENT.configureMapping(BalmSupplementalEvents.SERVER_RELOADING::register);
         ServerLifecycleCallback.Reloaded.EVENT.configureMapping(BalmSupplementalEvents.SERVER_RELOADED::register);
 
-        bindCancelable(BlockCallback.DigSpeed.EVENT, PlayerEvent.BreakSpeed.BUS, (event, it) -> event.getPosition().map(pos -> {
+        bindCancelable(BlockCallback.DigSpeed.EVENT, PlayerEvent.BreakSpeed.BUS, (event, it) -> {
+            final var pos = event.getPosition();
+            if (pos == null) {
+                return false;
+            }
+
             final var level = event.getEntity().level();
             final var speed = it.computeDigSpeed(level, pos, event.getState(), event.getEntity(), event.getNewSpeed());
             if (speed == -1f) {
@@ -71,7 +76,7 @@ public class ForgeBalmEventMappings {
             }
             event.setNewSpeed(speed);
             return false;
-        }).orElse(false));
+        });
         bindCancelable(BlockCallback.Break.Before.EVENT, BlockEvent.BreakEvent.BUS, (event, it) -> {
             final var level = event.getLevel();
             final var blockEntity = level.getBlockEntity(event.getPos());
@@ -119,7 +124,7 @@ public class ForgeBalmEventMappings {
 
         bindSimple(LivingEntityCallback.Heal.Before.EVENT, LivingHealEvent.BUS, (event, it) -> event.setAmount(it.computeHeal(event.getEntity(), event.getAmount())));
         LivingEntityCallback.Fall.Before.EVENT.configureMapping(BalmSupplementalEvents.LIVING_FALL::register);
-        bindSimple(LivingEntityCallback.Death.Before.EVENT, LivingDeathEvent.BUS, (event, it) -> it.allowDeath(event.getEntity(), event.getSource()));
+        bindSimple(LivingEntityCallback.Death.Before.EVENT, LivingDeathEvent.BUS, (event, it) -> it.allowDeath(event.getEntity(), event.getSource(), 0f/* damage is not available on Forge*/));
         bindSimple(LivingEntityCallback.Damage.Before.EVENT, LivingDamageEvent.BUS, (event, it) -> event.setAmount(Math.max(0, it.computeDamage(event.getEntity(), event.getSource(), event.getAmount()))));
 
         bindSimple(LivingEntityCallback.MobEffectCallback.Apply.Before.EVENT, MobEffectEvent.Applicable.BUS, (event, it) -> {

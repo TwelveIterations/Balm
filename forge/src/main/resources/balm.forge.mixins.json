@@ -4,8 +4,7 @@
   "package": "net.blay09.mods.balm.forge.internal.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "EntityMixin",
-    "TypedInstanceMixin"
+    "EntityMixin"
   ],
   "client": [
     "MinecraftMixin",
@@ -13,7 +12,7 @@
     "ScreenMixin",
     "BossHealthOverlayMixin",
     "ChatComponentMixin",
-    "GuiMixin",
+    "HudMixin",
     "PlayerTabOverlayMixin"
   ],
   "injectors": {

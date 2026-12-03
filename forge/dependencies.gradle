@@ -10,4 +10,5 @@ dependencies {
     compileOnly libs.jadeNeoForge
     compileOnly libs.ftbUltimineCommon
     compileOnly libs.vivecraftCommon
+    compileOnly libs.trinketsUpdated
 }

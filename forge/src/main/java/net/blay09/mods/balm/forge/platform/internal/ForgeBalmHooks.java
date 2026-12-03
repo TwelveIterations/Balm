@@ -6,21 +6,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.common.util.Result;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.fluids.FluidUtil;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class ForgeBalmHooks implements BalmHooks {
 
@@ -76,11 +68,6 @@ public class ForgeBalmHooks implements BalmHooks {
     @Override
     public void firePlayerCraftingEvent(Player player, ItemStack crafted, Container craftMatrix) {
         ForgeEventFactory.firePlayerCraftingEvent(player, crafted, craftMatrix);
-    }
-
-    @Override
-    public boolean useFluidTank(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        return FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection());
     }
 
     @Override

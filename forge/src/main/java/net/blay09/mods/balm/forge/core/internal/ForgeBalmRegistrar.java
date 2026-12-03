@@ -1,18 +1,21 @@
 package net.blay09.mods.balm.forge.core.internal;
 
 import com.mojang.serialization.Codec;
-import net.blay09.mods.balm.core.BalmRegistrar;
 import net.blay09.mods.balm.core.BalmHolderRegistration;
+import net.blay09.mods.balm.core.BalmRegistrar;
 import net.blay09.mods.balm.core.CustomRegistryBuilder;
-import net.blay09.mods.balm.core.DeferredHolder;
 import net.blay09.mods.balm.core.DynamicRegistryBuilder;
 import net.blay09.mods.balm.forge.platform.event.internal.ModBusEventRegisters;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraftforge.registries.RegistryObject;
 
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class ForgeBalmRegistrar implements BalmRegistrar {
 
@@ -27,11 +30,15 @@ public class ForgeBalmRegistrar implements BalmRegistrar {
     }
 
     @Override
+    public <T> void createReloadableDynamicRegistry(ResourceKey<? extends Registry<T>> registryKey, Codec<T> codec) {
+        throw new UnsupportedOperationException("Reloadable dynamic registries are not yet supported on Forge.");
+    }
+
+    @Override
     public <T> BalmHolderRegistration<T> register(ResourceKey<T> resourceKey, Function<Identifier, T> resourceFunction) {
         final var deferredRegister = DeferredRegisters.get(resourceKey.registryKey(), resourceKey.identifier().getNamespace());
-        deferredRegister.register(resourceKey.identifier().getPath(), () -> resourceFunction.apply(resourceKey.identifier()));
-        final var holder = new DeferredHolder<>(resourceKey);
-        return () -> holder;
+        final var registryObject = deferredRegister.register(resourceKey.identifier().getPath(), () -> resourceFunction.apply(resourceKey.identifier()));
+        return new ForgeBalmHolderRegistration<>(registryObject);
     }
 
 
@@ -59,8 +66,7 @@ public class ForgeBalmRegistrar implements BalmRegistrar {
         public BalmHolderRegistration<T> register(String name, Function<Identifier, T> resourceFunction) {
             final var deferredRegister = DeferredRegisters.get(registryKey, namespace);
             final var registryObject = deferredRegister.register(name, () -> resourceFunction.apply(Identifier.fromNamespaceAndPath(namespace, name)));
-            final var holder = new DeferredHolder<T>(registryObject.getKey());
-            return () -> holder;
+            return new ForgeBalmHolderRegistration<>(registryObject);
         }
 
         @Override
@@ -73,5 +79,24 @@ public class ForgeBalmRegistrar implements BalmRegistrar {
             ModBusEventRegisters.getRegistrations(namespace, ForgeRegistryAliasRemapper.class).addAlias(registryKey, oldId, newId);
         }
 
+    }
+
+    private record ForgeBalmHolderRegistration<T>(
+            RegistryObject<T> registryObject) implements BalmHolderRegistration<T> {
+
+        @Override
+        public ResourceKey<T> asResourceKey() {
+            return Objects.requireNonNull(registryObject.getKey());
+        }
+
+        @Override
+        public Supplier<T> asSupplier() {
+            return registryObject;
+        }
+
+        @Override
+        public Holder<T> asHolder() {
+            return registryObject.getHolder().orElseThrow();
+        }
     }
 }

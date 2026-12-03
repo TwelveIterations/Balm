@@ -121,11 +121,11 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
     }
 
     @Override
-    public void configScreens(String namespace, Consumer<BalmConfigScreenRegistrar> initializer) {
+    public void configScreen(String namespace, Consumer<BalmConfigScreenRegistrar> initializer) {
         super.configScreen(namespace, initializer);
 
         if (BalmConfigScreenProviders.hasModOverride(namespace)) {
-            ModList.get().getModContainerById(namespace).ifPresent(modContainer -> {
+            ModList.getModContainerById(namespace).ifPresent(modContainer -> {
                 if (modContainer.getCustomExtension(ConfigScreenHandler.ConfigScreenFactory.class).isEmpty()) {
                     modContainer.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, () -> new ConfigScreenHandler.ConfigScreenFactory(parent -> {
                         final var factory = BalmConfigScreenProviders.getFactory(namespace);
