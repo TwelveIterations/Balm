@@ -1,1 +1,1 @@
-- API: Backported support for `lootTableId` parameter in `BalmLootModifier`
+- API: Fixed `BalmFluidStorage#extract` not correctly recording snapshot before draining tank
