@@ -1,1 +1,3 @@
-- Fixed memory leak in `BlockEntityOnLoadCallback`
+- Added support for defining custom control options on config properties
+- Fixed subclasses using custom controls erroneously requiring config annotations on subclasses
+- Fixed crash when a native key modifier was configured for a Kuma-managed key
