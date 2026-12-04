@@ -1,2 +1,6 @@
-- Updated for several breaking changes in NeoForge
-- API: Added `BalmRegistrar#createReloadableDynamicRegistry`
+- Fixed crash when a native key modifier was configured for a Kuma-managed key
+- Fixed crash when using custom validators for config properties on NeoForge
+- Fixed possible crash when modifying entity list during a Fabric entity tick event
+- Fixed possible crash when modifying player list during a Fabric player tick event
+- API: Added support for defining custom control options on config properties
+- API: Fixed subclasses using custom controls erroneously requiring config annotations on subclasses
