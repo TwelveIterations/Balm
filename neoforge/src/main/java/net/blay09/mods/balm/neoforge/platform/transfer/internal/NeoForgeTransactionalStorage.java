@@ -2,10 +2,10 @@ package net.blay09.mods.balm.neoforge.platform.transfer.internal;
 
 import net.blay09.mods.balm.platform.transfer.*;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.function.Function;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.resource.Resource;
-import java.util.stream.IntStream;
 
 public record NeoForgeTransactionalStorage<R extends TransactionalResource, N extends Resource>(ResourceHandler<N> storage, Function<R, N> toNative, Function<N, R> fromNative) implements TransactionalStorage<R> {
     @Override
@@ -20,14 +20,20 @@ public record NeoForgeTransactionalStorage<R extends TransactionalResource, N ex
 
     @Override
     public Iterator<TransactionalStorageView<R>> iterator() {
-        final var iterator = IntStream.range(0, storage.size()).boxed().iterator();
+        final int size = storage.size();
         return new Iterator<>() {
+            private int index;
+
             @Override
-            public boolean hasNext() { return iterator.hasNext(); }
+            public boolean hasNext() { return index < size; }
 
             @Override
             public TransactionalStorageView<R> next() {
-                final var view = iterator.next();
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+
+                final int view = index++;
                 return new TransactionalStorageView<>() {
                     @Override
                     public R resource() { return fromNative.apply(storage.getResource(view)); }
