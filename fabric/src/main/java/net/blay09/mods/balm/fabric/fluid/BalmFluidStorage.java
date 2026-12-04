@@ -43,6 +43,7 @@ public class BalmFluidStorage extends SnapshotParticipant<ResourceAmount<FluidVa
         if (fluidVariant.isOf(getResource().getFluid())) {
             long currentLevel = getAmount();
             long amountExtracted = Math.min(maxAmount, currentLevel);
+            updateSnapshots(transaction);
             return fluidTank.drain(fluidVariant.getFluid(), Ints.saturatedCast(amountExtracted), false);
         }
 
