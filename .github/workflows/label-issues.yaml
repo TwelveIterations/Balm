@@ -12,7 +12,7 @@ jobs:
       matrix:
         template: [ report-a-bug.yml ]
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633
 
       - name: Parse issue form
         uses: TwelveIterations/github-issue-parser@31002363586b06c42d69c874b03f6a839e9c53ba
