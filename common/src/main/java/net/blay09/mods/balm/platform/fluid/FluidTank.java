@@ -15,7 +15,7 @@ public interface FluidTank {
         setFluid(slot, fluid, amount.toPlatform());
     }
 
-    default FluidAmount getAmount(int slot, FluidAmount.Unit unit) {
+    default FluidAmount getAmountAs(int slot, FluidAmount.Unit unit) {
         return new FluidAmount(getAmount(slot), FluidAmount.Unit.platform()).to(unit);
     }
 
@@ -27,7 +27,7 @@ public interface FluidTank {
         setAmount(slot, amount.toPlatform());
     }
 
-    default FluidAmount getCapacity(int slot, FluidAmount.Unit unit) {
+    default FluidAmount getCapacityAs(int slot, FluidAmount.Unit unit) {
         return new FluidAmount(getCapacity(slot), FluidAmount.Unit.platform()).to(unit);
     }
 
