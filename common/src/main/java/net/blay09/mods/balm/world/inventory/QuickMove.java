@@ -243,12 +243,18 @@ public final class QuickMove {
 
             final var sourceRange = findRangeByIndex(index);
             var moved = false;
+            var matchedExplicitRoute = false;
             if (sourceRange != null) {
                 for (final var route : routes) {
                     if (route.sourceName.equals(sourceRange.name) && route.predicate.test(slotStack)) {
                         final var targetRange = findRangeByName(route.targetName);
                         if (targetRange != null) {
                             if (targetRange.name.equals(PLAYER)) {
+                                // We don't want to fall back to inventory <-> hotbar transfers if we did match an explicit route
+                                if (sourceRange.name.equals(PLAYER) && matchedExplicitRoute) {
+                                    continue;
+                                }
+
                                 final var hotbarRange = findRangeByName(PLAYER_HOTBAR);
                                 final var inventoryRange = findRangeByName(PLAYER_INVENTORY);
                                 if (hotbarRange != null && !hotbarRange.contains(index)) {
@@ -263,9 +269,12 @@ public final class QuickMove {
                                         break;
                                     }
                                 }
-                            } else if (moveItemStackTo.moveItemStackTo(slotStack, targetRange.start, targetRange.end, route.reverse)) {
-                                moved = true;
-                                break;
+                            } else {
+                                matchedExplicitRoute = true;
+                                if (moveItemStackTo.moveItemStackTo(slotStack, targetRange.start, targetRange.end, route.reverse)) {
+                                    moved = true;
+                                    break;
+                                }
                             }
                         }
                     }
