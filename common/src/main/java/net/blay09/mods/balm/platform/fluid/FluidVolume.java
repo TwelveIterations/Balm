@@ -45,6 +45,14 @@ public record FluidVolume(long amount, Unit unit) {
         return unit.convert(amount, Unit.platform());
     }
 
+    public FluidVolume plus(FluidVolume other) {
+        return new FluidVolume(Math.addExact(amount, other.unit.convert(other.amount, unit)), unit);
+    }
+
+    public FluidVolume minus(FluidVolume other) {
+        return new FluidVolume(Math.subtractExact(amount, other.unit.convert(other.amount, unit)), unit);
+    }
+
     public long wholeUnitsOf(FluidVolume other) {
         return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(other.unit.perBucket()))
                 .divide(BigInteger.valueOf(other.amount).multiply(BigInteger.valueOf(unit.perBucket())))

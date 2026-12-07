@@ -9,6 +9,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FluidVolumeTest {
     @Test
+    void addsAndSubtractsAcrossUnitsPreservingReceiverUnit() {
+        assertEquals(FluidVolume.millibuckets(1500), FluidVolume.millibuckets(500).plus(FluidVolume.buckets(1)));
+        assertEquals(FluidVolume.millibuckets(-500), FluidVolume.millibuckets(500).minus(FluidVolume.buckets(1)));
+        assertEquals(FluidVolume.buckets(1), FluidVolume.buckets(1).plus(FluidVolume.millibuckets(500)));
+        assertEquals(FluidVolume.buckets(1), FluidVolume.buckets(1).minus(FluidVolume.millibuckets(500)));
+    }
+
+    @Test
+    void arithmeticRejectsOverflow() {
+        assertThrows(ArithmeticException.class, () -> FluidVolume.buckets(Long.MAX_VALUE).plus(FluidVolume.BUCKET));
+        assertThrows(ArithmeticException.class, () -> FluidVolume.buckets(Long.MIN_VALUE).minus(FluidVolume.BUCKET));
+    }
+
+    @Test
     void countsWholeUnitsAcrossUnitsWithoutIntermediateRounding() {
         assertEquals(4, FluidVolume.millibuckets(2500).wholeUnitsOf(FluidVolume.millibuckets(600)));
         assertEquals(2, FluidVolume.buckets(5).wholeUnitsOf(FluidVolume.buckets(2)));

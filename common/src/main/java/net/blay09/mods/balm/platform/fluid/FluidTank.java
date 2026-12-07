@@ -31,6 +31,10 @@ public interface FluidTank {
         return new FluidVolume(getCapacity(slot), FluidVolume.Unit.platform()).to(unit);
     }
 
+    default FluidVolume getCapacityAsVolume(int slot) {
+        return new FluidVolume(getCapacity(slot), FluidVolume.Unit.platform());
+    }
+
     long fill(int slot, Fluid fluid, long maxFill, boolean simulate);
 
     long drain(int slot, Fluid fluid, long maxDrain, boolean simulate);
