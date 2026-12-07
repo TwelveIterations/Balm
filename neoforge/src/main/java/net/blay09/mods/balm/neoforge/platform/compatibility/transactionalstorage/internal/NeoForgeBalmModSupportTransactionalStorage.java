@@ -2,7 +2,7 @@ package net.blay09.mods.balm.neoforge.platform.compatibility.transactionalstorag
 
 import net.blay09.mods.balm.neoforge.platform.transfer.internal.NeoForgeTransactionalEnergyStorage;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.neoforge.platform.transfer.internal.NeoForgeTransactionalStorage;
 import net.blay09.mods.balm.neoforge.platform.transfer.internal.NeoForgeTransactionContext;
 import net.blay09.mods.balm.platform.compatibility.transactionalstorage.BalmModSupportTransactionalStorage;
@@ -44,8 +44,8 @@ public class NeoForgeBalmModSupportTransactionalStorage implements BalmModSuppor
     }
 
     @Override
-    public TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidAmount capacity, Runnable onChange) {
-        final var amount = Math.toIntExact(capacity.to(FluidAmount.Unit.MILLIBUCKETS).amount());
+    public TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidVolume capacity, Runnable onChange) {
+        final var amount = Math.toIntExact(capacity.to(FluidVolume.Unit.MILLIBUCKETS).amount());
         return wrapFluids(new FluidStacksResourceHandler(tanks, amount) {
             @Override
             protected void onContentsChanged(int index, FluidStack previousContents) { onChange.run(); }

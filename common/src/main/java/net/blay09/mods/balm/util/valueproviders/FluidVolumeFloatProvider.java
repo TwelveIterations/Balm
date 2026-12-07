@@ -1,15 +1,15 @@
 package net.blay09.mods.balm.util.valueproviders;
 
 import com.mojang.serialization.MapCodec;
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 
-public record FluidAmountFloatProvider(FluidAmount amount) implements FloatProvider, ContextFloatProvider {
-    public static final MapCodec<FluidAmountFloatProvider> MAP_CODEC = FluidAmount.MAP_CODEC.xmap(FluidAmountFloatProvider::new, FluidAmountFloatProvider::amount);
+public record FluidVolumeFloatProvider(FluidVolume amount) implements FloatProvider, ContextFloatProvider {
+    public static final MapCodec<FluidVolumeFloatProvider> MAP_CODEC = FluidVolume.MAP_CODEC.xmap(FluidVolumeFloatProvider::new, FluidVolumeFloatProvider::amount);
 
     private float value() {
         return amount.toPlatform();
@@ -40,7 +40,7 @@ public record FluidAmountFloatProvider(FluidAmount amount) implements FloatProvi
     }
 
     @Override
-    public MapCodec<FluidAmountFloatProvider> codec() {
+    public MapCodec<FluidVolumeFloatProvider> codec() {
         return MAP_CODEC;
     }
 }

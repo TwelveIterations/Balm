@@ -3,8 +3,8 @@ package net.blay09.mods.balm.platform.module.internal;
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.commands.BalmCommands;
 import net.blay09.mods.balm.core.BalmRegistrar;
-import net.blay09.mods.balm.util.valueproviders.FluidAmountFloatProvider;
-import net.blay09.mods.balm.util.valueproviders.FluidAmountIntProvider;
+import net.blay09.mods.balm.util.valueproviders.FluidVolumeFloatProvider;
+import net.blay09.mods.balm.util.valueproviders.FluidVolumeIntProvider;
 import net.minecraft.core.registries.Registries;
 import net.blay09.mods.balm.commands.internal.InternalsCommand;
 import net.blay09.mods.balm.network.BalmNetworking;
@@ -57,10 +57,10 @@ public final class InternalsModule implements BalmModule {
 
     @Override
     public void registerAdditional(BalmRegistrar registrar) {
-        registrar.scoped(Registries.INT_PROVIDER_TYPE, MOD_ID).register("fluid_amount", _ -> FluidAmountIntProvider.MAP_CODEC);
-        registrar.scoped(Registries.FLOAT_PROVIDER_TYPE, MOD_ID).register("fluid_amount", _ -> FluidAmountFloatProvider.MAP_CODEC);
-        registrar.scoped(Registries.CONTEXT_INT_PROVIDER_TYPE, MOD_ID).register("fluid_amount", _ -> FluidAmountIntProvider.MAP_CODEC);
-        registrar.scoped(Registries.CONTEXT_FLOAT_PROVIDER_TYPE, MOD_ID).register("fluid_amount", _ -> FluidAmountFloatProvider.MAP_CODEC);
+        registrar.scoped(Registries.INT_PROVIDER_TYPE, MOD_ID).register("fluid_volume", _ -> FluidVolumeIntProvider.MAP_CODEC);
+        registrar.scoped(Registries.FLOAT_PROVIDER_TYPE, MOD_ID).register("fluid_volume", _ -> FluidVolumeFloatProvider.MAP_CODEC);
+        registrar.scoped(Registries.CONTEXT_INT_PROVIDER_TYPE, MOD_ID).register("fluid_volume", _ -> FluidVolumeIntProvider.MAP_CODEC);
+        registrar.scoped(Registries.CONTEXT_FLOAT_PROVIDER_TYPE, MOD_ID).register("fluid_volume", _ -> FluidVolumeFloatProvider.MAP_CODEC);
     }
 
     @Override

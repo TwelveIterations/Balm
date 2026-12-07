@@ -2,7 +2,7 @@ package net.blay09.mods.balm.fabric.platform.compatibility.transactionalstorage.
 
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.fabric.platform.compatibility.energy.internal.RebornEnergy;
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.fabric.platform.transfer.internal.FabricTransactionalStorage;
 import net.blay09.mods.balm.fabric.platform.transfer.internal.FabricTransactionContext;
 import net.blay09.mods.balm.platform.compatibility.transactionalstorage.BalmModSupportTransactionalStorage;
@@ -49,8 +49,8 @@ public class FabricBalmModSupportTransactionalStorage implements BalmModSupportT
     }
 
     @Override
-    public TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidAmount capacity, Runnable onChange) {
-        final var tankCapacity = capacity.to(FluidAmount.Unit.DROPLETS).amount();
+    public TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidVolume capacity, Runnable onChange) {
+        final var tankCapacity = capacity.to(FluidVolume.Unit.DROPLETS).amount();
         final var storages = IntStream.range(0, tanks).mapToObj(_ -> new SingleVariantStorage<FluidVariant>() {
             @Override
             protected void onFinalCommit() { onChange.run(); }

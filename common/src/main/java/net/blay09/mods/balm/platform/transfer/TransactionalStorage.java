@@ -1,6 +1,6 @@
 package net.blay09.mods.balm.platform.transfer;
 
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.Balm;
 
 public interface TransactionalStorage<R extends TransactionalResource> extends Iterable<TransactionalStorageView<R>> {
@@ -12,11 +12,11 @@ public interface TransactionalStorage<R extends TransactionalResource> extends I
         return Balm.modSupport().transactionalStorage().createItemStorage(slots, onChange);
     }
 
-    static TransactionalStorage<TransactionalFluid> fluids(int tanks, FluidAmount capacity) {
+    static TransactionalStorage<TransactionalFluid> fluids(int tanks, FluidVolume capacity) {
         return fluids(tanks, capacity, () -> {});
     }
 
-    static TransactionalStorage<TransactionalFluid> fluids(int tanks, FluidAmount capacity, Runnable onChange) {
+    static TransactionalStorage<TransactionalFluid> fluids(int tanks, FluidVolume capacity, Runnable onChange) {
         return Balm.modSupport().transactionalStorage().createFluidStorage(tanks, capacity, onChange);
     }
 

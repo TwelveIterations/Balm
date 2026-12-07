@@ -1,6 +1,6 @@
 package net.blay09.mods.balm.platform.compatibility.transactionalstorage;
 
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.platform.transfer.TransactionalFluid;
 import net.blay09.mods.balm.platform.transfer.TransactionalItem;
 import net.blay09.mods.balm.platform.transfer.TransactionContext;
@@ -12,7 +12,7 @@ public interface BalmModSupportTransactionalStorage {
 
     TransactionalStorage<TransactionalItem> createItemStorage(int slots, Runnable onChange);
 
-    TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidAmount capacity, Runnable onChange);
+    TransactionalStorage<TransactionalFluid> createFluidStorage(int tanks, FluidVolume capacity, Runnable onChange);
 
     TransactionalEnergyStorage createEnergyStorage(long capacity, Runnable onChange);
 }

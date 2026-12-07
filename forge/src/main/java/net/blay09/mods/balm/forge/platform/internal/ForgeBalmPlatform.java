@@ -1,7 +1,7 @@
 package net.blay09.mods.balm.forge.platform.internal;
 
 import net.blay09.mods.balm.platform.BalmEnvironment;
-import net.blay09.mods.balm.platform.fluid.FluidAmount;
+import net.blay09.mods.balm.platform.fluid.FluidVolume;
 import net.blay09.mods.balm.platform.BalmPlatform;
 import net.blay09.mods.balm.platform.LoaderPlatforms;
 import net.blay09.mods.balm.platform.ModInfo;
@@ -51,8 +51,8 @@ public class ForgeBalmPlatform implements BalmPlatform {
     }
 
     @Override
-    public FluidAmount.Unit fluidUnit() {
-        return FluidAmount.Unit.MILLIBUCKETS;
+    public FluidVolume.Unit fluidUnit() {
+        return FluidVolume.Unit.MILLIBUCKETS;
     }
 
     @Override

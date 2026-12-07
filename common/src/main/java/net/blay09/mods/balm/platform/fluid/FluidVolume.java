@@ -9,38 +9,38 @@ import net.minecraft.util.StringRepresentable;
 import java.math.BigInteger;
 import java.util.Locale;
 
-public record FluidAmount(long amount, Unit unit) {
-    public static final MapCodec<FluidAmount> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Codec.LONG.fieldOf("value").forGetter(FluidAmount::amount),
-            Unit.CODEC.fieldOf("unit").forGetter(FluidAmount::unit)
-    ).apply(instance, FluidAmount::new));
-    public static final Codec<FluidAmount> CODEC = MAP_CODEC.codec();
+public record FluidVolume(long amount, Unit unit) {
+    public static final MapCodec<FluidVolume> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codec.LONG.fieldOf("value").forGetter(FluidVolume::amount),
+            Unit.CODEC.fieldOf("unit").forGetter(FluidVolume::unit)
+    ).apply(instance, FluidVolume::new));
+    public static final Codec<FluidVolume> CODEC = MAP_CODEC.codec();
 
-    public static FluidAmount buckets(long amount) {
-        return new FluidAmount(amount, Unit.BUCKETS);
+    public static FluidVolume buckets(long amount) {
+        return new FluidVolume(amount, Unit.BUCKETS);
     }
 
-    public static FluidAmount bottles(long amount) {
-        return new FluidAmount(amount, Unit.BOTTLES);
+    public static FluidVolume bottles(long amount) {
+        return new FluidVolume(amount, Unit.BOTTLES);
     }
 
-    public static FluidAmount millibuckets(long amount) {
-        return new FluidAmount(amount, Unit.MILLIBUCKETS);
+    public static FluidVolume millibuckets(long amount) {
+        return new FluidVolume(amount, Unit.MILLIBUCKETS);
     }
 
-    public static FluidAmount droplets(long amount) {
-        return new FluidAmount(amount, Unit.DROPLETS);
+    public static FluidVolume droplets(long amount) {
+        return new FluidVolume(amount, Unit.DROPLETS);
     }
 
-    public FluidAmount to(Unit target) {
-        return new FluidAmount(unit.convert(amount, target), target);
+    public FluidVolume to(Unit target) {
+        return new FluidVolume(unit.convert(amount, target), target);
     }
 
     public long toPlatform() {
         return unit.convert(amount, Unit.platform());
     }
 
-    public long wholeUnitsOf(FluidAmount other) {
+    public long wholeUnitsOf(FluidVolume other) {
         return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(other.unit.perBucket()))
                 .divide(BigInteger.valueOf(other.amount).multiply(BigInteger.valueOf(unit.perBucket())))
                 .longValueExact();
@@ -50,23 +50,23 @@ public record FluidAmount(long amount, Unit unit) {
         return amount == 0;
     }
 
-    public boolean isLessThan(FluidAmount other) {
+    public boolean isLessThan(FluidVolume other) {
         return compareTo(other) < 0;
     }
 
-    public boolean isGreaterThan(FluidAmount other) {
+    public boolean isGreaterThan(FluidVolume other) {
         return compareTo(other) > 0;
     }
 
-    public boolean isAtLeast(FluidAmount other) {
+    public boolean isAtLeast(FluidVolume other) {
         return compareTo(other) >= 0;
     }
 
-    public boolean isAtMost(FluidAmount other) {
+    public boolean isAtMost(FluidVolume other) {
         return compareTo(other) <= 0;
     }
 
-    private int compareTo(FluidAmount other) {
+    private int compareTo(FluidVolume other) {
         return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(other.unit.perBucket()))
                 .compareTo(BigInteger.valueOf(other.amount).multiply(BigInteger.valueOf(unit.perBucket())));
     }

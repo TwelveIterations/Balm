@@ -14,19 +14,19 @@ public class DefaultFluidTank implements FluidTank {
     private Fluid fluid = Fluids.EMPTY;
     private long amount;
 
-    public DefaultFluidTank(FluidAmount capacity) {
+    public DefaultFluidTank(FluidVolume capacity) {
         this(capacity.toPlatform());
     }
 
-    public DefaultFluidTank(FluidAmount capacity, FluidAmount maxTransfer) {
+    public DefaultFluidTank(FluidVolume capacity, FluidVolume maxTransfer) {
         this(capacity.toPlatform(), maxTransfer.toPlatform());
     }
 
-    public DefaultFluidTank(FluidAmount capacity, FluidAmount maxFill, FluidAmount maxDrain) {
+    public DefaultFluidTank(FluidVolume capacity, FluidVolume maxFill, FluidVolume maxDrain) {
         this(capacity.toPlatform(), maxFill.toPlatform(), maxDrain.toPlatform());
     }
 
-    public DefaultFluidTank(FluidAmount maxDrain, FluidAmount capacity, FluidAmount maxFill, FluidAmount amount) {
+    public DefaultFluidTank(FluidVolume maxDrain, FluidVolume capacity, FluidVolume maxFill, FluidVolume amount) {
         this(maxDrain.toPlatform(), capacity.toPlatform(), maxFill.toPlatform(), amount.toPlatform());
     }
 
@@ -171,13 +171,13 @@ public class DefaultFluidTank implements FluidTank {
     public void serialize(ValueOutput output) {
         output.putString("Fluid", BuiltInRegistries.FLUID.getKey(fluid).toString());
         output.putLong("Amount", amount);
-        output.store("Unit", FluidAmount.Unit.CODEC, FluidAmount.Unit.platform());
+        output.store("Unit", FluidVolume.Unit.CODEC, FluidVolume.Unit.platform());
     }
 
     public void deserialize(ValueInput input) {
         fluid = input.getString("Fluid").map(Identifier::tryParse).map(BuiltInRegistries.FLUID::getValue).orElse(Fluids.EMPTY);
-        final var unit = input.read("Unit", FluidAmount.Unit.CODEC).orElseGet(FluidAmount.Unit::platform);
-        amount = unit.convert(input.getLongOr("Amount", 0L), FluidAmount.Unit.platform());
+        final var unit = input.read("Unit", FluidVolume.Unit.CODEC).orElseGet(FluidVolume.Unit::platform);
+        amount = unit.convert(input.getLongOr("Amount", 0L), FluidVolume.Unit.platform());
     }
 
     public void setChanged() {
