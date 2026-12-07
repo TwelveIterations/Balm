@@ -40,6 +40,37 @@ public record FluidAmount(long amount, Unit unit) {
         return unit.convert(amount, Unit.platform());
     }
 
+    public long wholeUnitsOf(FluidAmount other) {
+        return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(other.unit.perBucket()))
+                .divide(BigInteger.valueOf(other.amount).multiply(BigInteger.valueOf(unit.perBucket())))
+                .longValueExact();
+    }
+
+    public boolean isEmpty() {
+        return amount == 0;
+    }
+
+    public boolean isLessThan(FluidAmount other) {
+        return compareTo(other) < 0;
+    }
+
+    public boolean isGreaterThan(FluidAmount other) {
+        return compareTo(other) > 0;
+    }
+
+    public boolean isAtLeast(FluidAmount other) {
+        return compareTo(other) >= 0;
+    }
+
+    public boolean isAtMost(FluidAmount other) {
+        return compareTo(other) <= 0;
+    }
+
+    private int compareTo(FluidAmount other) {
+        return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(other.unit.perBucket()))
+                .compareTo(BigInteger.valueOf(other.amount).multiply(BigInteger.valueOf(unit.perBucket())));
+    }
+
     public enum Unit implements StringRepresentable {
         BUCKETS(1),
         MILLIBUCKETS(1000),
