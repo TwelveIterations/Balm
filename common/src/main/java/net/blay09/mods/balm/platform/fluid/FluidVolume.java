@@ -16,6 +16,11 @@ public record FluidVolume(long amount, Unit unit) {
     ).apply(instance, FluidVolume::new));
     public static final Codec<FluidVolume> CODEC = MAP_CODEC.codec();
 
+    public static final FluidVolume BUCKET = buckets(1);
+    public static final FluidVolume BOTTLE = bottles(1);
+    public static final FluidVolume MILLIBUCKET = millibuckets(1);
+    public static final FluidVolume DROPLET = droplets(1);
+
     public static FluidVolume buckets(long amount) {
         return new FluidVolume(amount, Unit.BUCKETS);
     }
