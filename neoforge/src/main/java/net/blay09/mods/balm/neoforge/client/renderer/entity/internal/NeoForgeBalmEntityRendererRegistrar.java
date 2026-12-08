@@ -1,28 +1,35 @@
 package net.blay09.mods.balm.neoforge.client.renderer.entity.internal;
 
 import net.blay09.mods.balm.client.renderer.entity.BalmEntityRendererRegistrar;
+import net.blay09.mods.balm.neoforge.platform.event.internal.ModBusEventRegister;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
 import java.util.function.Supplier;
 
-public class NeoForgeBalmEntityRendererRegistrar implements BalmEntityRendererRegistrar {
-    private final EntityRenderersEvent.RegisterRenderers event;
+public class NeoForgeBalmEntityRendererRegistrar implements BalmEntityRendererRegistrar, ModBusEventRegister {
+    private final DeferredClientRegister.EntityRenderers deferredRegister;
 
-    public NeoForgeBalmEntityRendererRegistrar(EntityRenderersEvent.RegisterRenderers event) {
-        this.event = event;
+    public NeoForgeBalmEntityRendererRegistrar(String namespace) {
+        deferredRegister = new DeferredClientRegister.EntityRenderers(namespace);
+    }
+
+    @Override
+    public void register(IEventBus modBus) {
+        deferredRegister.register(modBus);
     }
 
     @Override
     public <T extends Entity> void register(Holder<? extends EntityType<? extends T>> entityTypeHolder, EntityRendererProvider<? super T> provider) {
-        event.registerEntityRenderer(entityTypeHolder.value(), provider);
+        deferredRegister.register(entityTypeHolder.key().identifier().getPath(), () -> provider);
     }
 
     @Override
     public <T extends Entity> void register(String name, Supplier<? extends EntityType<? extends T>> entityTypeSupplier, EntityRendererProvider<? super T> provider) {
-        event.registerEntityRenderer(entityTypeSupplier.get(), provider);
+        deferredRegister.register(name, () -> provider);
     }
 }

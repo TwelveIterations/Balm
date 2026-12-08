@@ -1,29 +1,39 @@
 package net.blay09.mods.balm.neoforge.client.particle.internal;
 
 import net.blay09.mods.balm.client.particle.BalmParticleProviderRegistrar;
+import net.blay09.mods.balm.neoforge.platform.event.internal.ModBusEventRegister;
 import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
 import java.util.function.Function;
 
-public class NeoForgeBalmParticleProviderRegistrar implements BalmParticleProviderRegistrar {
-    private final RegisterParticleProvidersEvent event;
+public class NeoForgeBalmParticleProviderRegistrar implements BalmParticleProviderRegistrar, ModBusEventRegister {
+    private final DeferredClientRegister.ParticleProviders deferredRegister;
 
-    public NeoForgeBalmParticleProviderRegistrar(RegisterParticleProvidersEvent event) {
-        this.event = event;
+    public NeoForgeBalmParticleProviderRegistrar(String namespace) {
+        deferredRegister = new DeferredClientRegister.ParticleProviders(namespace);
+    }
+
+    @Override
+    public void register(IEventBus modBus) {
+        deferredRegister.register(modBus);
     }
 
     @Override
     public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, Function<SpriteSet, ParticleProvider<T>> factory) {
-        event.registerSpriteSet(particleType.value(), factory::apply);
+        deferredRegister.register(particleType.key().identifier().getPath(),
+                () -> ParticleResources.instantiateSpriteParticleRegistration(particleType.value(), factory::apply));
     }
 
     @Override
     public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, ParticleProvider<T> provider) {
-        event.registerSpriteSet(particleType.value(), spriteSet -> provider);
+        deferredRegister.register(particleType.key().identifier().getPath(),
+                () -> ParticleResources.instantiateSpriteParticleRegistration(particleType.value(), spriteSet -> provider));
     }
 }

@@ -49,7 +49,10 @@ public class ModBusEventRegisters {
     }
 
     public static void register(String modId, BusGroup modEventBus) {
-        modEventBuses.put(modId, modEventBus);
+        if (modEventBuses.putIfAbsent(modId, modEventBus) != null) {
+            return;
+        }
+        
         synchronized (registrations) {
             for (final var registrations : getByModId(modId)) {
                 registerToEventBus(registrations, modEventBus);

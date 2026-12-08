@@ -11,7 +11,6 @@ import net.blay09.mods.balm.client.gui.screens.inventory.BalmMenuScreenRegistrar
 import net.blay09.mods.balm.client.model.geom.BalmModelLayerRegistrar;
 import net.blay09.mods.balm.client.particle.BalmParticleProviderRegistrar;
 import net.blay09.mods.balm.client.platform.config.BalmConfigScreenRegistrar;
-import net.blay09.mods.balm.client.platform.config.internal.BalmConfigScreenRegistrarImpl;
 import net.blay09.mods.balm.client.platform.runtime.internal.CommonBalmClientRuntime;
 import net.blay09.mods.balm.client.renderer.block.model.BalmBlockStateModelRegistrar;
 import net.blay09.mods.balm.client.renderer.blockentity.BalmBlockEntityRendererRegistrar;
@@ -80,29 +79,17 @@ public class NeoForgeBalmClientRuntime extends CommonBalmClientRuntime<NeoForgeL
 
     @Override
     public void blockEntityRenderers(String namespace, Consumer<BalmBlockEntityRendererRegistrar> initializer) {
-        BalmLoadContexts.get(namespace).ifPresent(context -> {
-            if (context instanceof NeoForgeLoadContext(ModContainer modContainer, IEventBus modBus)) {
-                modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> initializer.accept(new NeoForgeBalmBlockEntityRendererRegistrar(event)));
-            }
-        });
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, NeoForgeBalmBlockEntityRendererRegistrar.class));
     }
 
     @Override
     public void entityRenderers(String namespace, Consumer<BalmEntityRendererRegistrar> initializer) {
-        BalmLoadContexts.get(namespace).ifPresent(context -> {
-            if (context instanceof NeoForgeLoadContext(ModContainer modContainer, IEventBus modBus)) {
-                modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> initializer.accept(new NeoForgeBalmEntityRendererRegistrar(event)));
-            }
-        });
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, NeoForgeBalmEntityRendererRegistrar.class));
     }
 
     @Override
     public void menuScreens(String namespace, Consumer<BalmMenuScreenRegistrar> initializer) {
-        BalmLoadContexts.get(namespace).ifPresent(context -> {
-            if (context instanceof NeoForgeLoadContext(ModContainer modContainer, IEventBus modBus)) {
-                modBus.addListener((RegisterMenuScreensEvent event) -> initializer.accept(new NeoForgeBalmMenuScreenRegistrar(event)));
-            }
-        });
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, NeoForgeBalmMenuScreenRegistrar.class));
     }
 
     @Override
@@ -143,11 +130,7 @@ public class NeoForgeBalmClientRuntime extends CommonBalmClientRuntime<NeoForgeL
 
     @Override
     public void particleProviders(String namespace, Consumer<BalmParticleProviderRegistrar> initializer) {
-        BalmLoadContexts.get(namespace).ifPresent(context -> {
-            if (context instanceof NeoForgeLoadContext(ModContainer modContainer, IEventBus modBus)) {
-                modBus.addListener((RegisterParticleProvidersEvent event) -> initializer.accept(new NeoForgeBalmParticleProviderRegistrar(event)));
-            }
-        });
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, NeoForgeBalmParticleProviderRegistrar.class));
     }
 
     @Override
@@ -170,11 +153,7 @@ public class NeoForgeBalmClientRuntime extends CommonBalmClientRuntime<NeoForgeL
 
     @Override
     public void rangeSelectItemModelProperties(String namespace, Consumer<BalmRangeSelectItemModelPropertyRegistrar> initializer) {
-        BalmLoadContexts.get(namespace).ifPresent(context -> {
-            if (context instanceof NeoForgeLoadContext(ModContainer modContainer, IEventBus modBus)) {
-                modBus.addListener((RegisterRangeSelectItemModelPropertyEvent event) -> initializer.accept(new NeoForgeBalmRangeSelectItemModelPropertyRegistrar(event)));
-            }
-        });
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, NeoForgeBalmRangeSelectItemModelPropertyRegistrar.class));
     }
 
     @Override

@@ -31,19 +31,31 @@ public class ModBusEventRegisters {
             registrations.put(namespace, clazz, instance);
             final var modEventBus = modEventBuses.get(namespace);
             if (modEventBus != null) {
-                modEventBus.register(instance);
+                registerToEventBus(instance, modEventBus);
             }
             return instance;
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             throw new RuntimeException(e);
         }
     }
+
     public static void register(String modId, IEventBus modEventBus) {
-        modEventBuses.put(modId, modEventBus);
+        if (modEventBuses.putIfAbsent(modId, modEventBus) != null) {
+            return;
+        }
+
         synchronized (registrations) {
             for (final var registrations : getByModId(modId)) {
-                modEventBus.register(registrations);
+                registerToEventBus(registrations, modEventBus);
             }
+        }
+    }
+
+    private static void registerToEventBus(Object registration, IEventBus modEventBus) {
+        if (registration instanceof ModBusEventRegister modBusEventRegister) {
+            modBusEventRegister.register(modEventBus);
+        } else {
+            modEventBus.register(registration);
         }
     }
 
