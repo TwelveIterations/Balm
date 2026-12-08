@@ -10,6 +10,7 @@ import net.blay09.mods.balm.platform.resources.ModResource;
 import net.blay09.mods.balm.platform.resources.ModResourceVisitor;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.DevUtil;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -60,7 +61,7 @@ public class NeoForgeBalmPlatform implements BalmPlatform {
 
     @Override
     public boolean isDevelopmentEnvironment() {
-        return SharedConstants.IS_RUNNING_IN_IDE;
+        return DevUtil.IS_RUNNING_IN_IDE;
     }
 
     @Override
