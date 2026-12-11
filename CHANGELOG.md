@@ -1,1 +1,2 @@
-- Updated to Minecraft 26.4
+- Updated for NeoForge breaking changes
+- API: Re-enabled Cloth Config support for `AbstractWidget` custom controls
