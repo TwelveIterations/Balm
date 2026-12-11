@@ -3,13 +3,13 @@ package net.blay09.mods.balm.neoforge.client.particle.internal;
 import net.blay09.mods.balm.client.particle.BalmParticleProviderRegistrar;
 import net.blay09.mods.balm.neoforge.platform.event.internal.ModBusEventRegister;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Function;
 
@@ -26,14 +26,20 @@ public class NeoForgeBalmParticleProviderRegistrar implements BalmParticleProvid
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, Function<SpriteSet, ParticleProvider<T>> factory) {
-        deferredRegister.register(particleType.key().identifier().getPath(),
-                () -> ParticleResources.instantiateSpriteParticleRegistration(particleType.value(), factory::apply));
+        if (!(particleType instanceof DeferredHolder<?, ?> deferredHolder)) {
+            throw new UnsupportedOperationException("Particle provider registration on NeoForge requires a DeferredHolder.");
+        }
+        deferredRegister.registerSpriteRegistration((DeferredHolder<ParticleType<?>, ? extends ParticleType<T>>) deferredHolder, factory::apply);
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, ParticleProvider<T> provider) {
-        deferredRegister.register(particleType.key().identifier().getPath(),
-                () -> ParticleResources.instantiateSpriteParticleRegistration(particleType.value(), spriteSet -> provider));
+        if (!(particleType instanceof DeferredHolder<?, ?> deferredHolder)) {
+            throw new UnsupportedOperationException("Particle provider registration on NeoForge requires a DeferredHolder.");
+        }
+        deferredRegister.registerProvider((DeferredHolder<ParticleType<?>, ? extends ParticleType<T>>) deferredHolder, () -> provider);
     }
 }
