@@ -35,8 +35,8 @@ modMenu = { module = "maven.modrinth:modmenu", version = "18.0.0-alpha.8" }
 trinketsUpdated = { module = "eu.pb4:trinkets", version = "4.1.0-beta.2+26.2" }
 fabricPermissionsApi = { module = "me.lucko:fabric-permissions-api", version = "0.7.0" }
 rebornEnergy = { module = "teamreborn:energy", version = "5.0.0" }
-clothConfigNeoForge = { module = "me.shedaniel.cloth:cloth-config-neoforge", version = "26.1.154" }
-clothConfigFabric = { module = "me.shedaniel.cloth:cloth-config-fabric", version = "26.1.154" }
+clothConfigNeoForge = { module = "me.shedaniel.cloth:cloth-config-neoforge", version = "26.4.162" }
+clothConfigFabric = { module = "me.shedaniel.cloth:cloth-config-fabric", version = "26.4.162" }
 configuredNeoForge = { module = "curse.maven:configured-457570", version = "7820635" }
 configuredFabric = { module = "curse.maven:configured-457570", version = "7820636" }
 jadeFabric = { module = "maven.modrinth:jade", version = "26.0.5+fabric" }

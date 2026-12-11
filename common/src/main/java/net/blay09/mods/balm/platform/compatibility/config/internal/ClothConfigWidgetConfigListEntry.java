@@ -56,10 +56,10 @@ public class ClothConfigWidgetConfigListEntry<T> extends AbstractConfigListEntry
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphicsExtractor, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float delta) {
-        super.extractRenderState(graphicsExtractor, index, y, x, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth, int entryHeight, boolean isHovered) {
+        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, isHovered);
         widget.setX(x + entryWidth - widget.getWidth());
         widget.setY(y + Math.max(0, (entryHeight - widget.getHeight()) / 2));
-        widget.extractRenderState(graphicsExtractor);
+        widget.extractRenderState(graphics);
     }
 }
