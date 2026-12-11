@@ -34,8 +34,14 @@ import net.blay09.mods.balm.server.packs.resources.BalmClientResourceReloadListe
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.fml.ModList;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadContext> {
 
@@ -96,7 +102,17 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
 
     @Override
     public void particleProviders(String namespace, Consumer<BalmParticleProviderRegistrar> initializer) {
-        throw new UnsupportedOperationException("Particle provider registration is not supported on Forge.");
+        initializer.accept(new BalmParticleProviderRegistrar() {
+            @Override
+            public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, Function<SpriteSet, ParticleProvider<T>> factory) {
+                throw new UnsupportedOperationException("Particle provider registration is not supported on Forge.");
+            }
+
+            @Override
+            public <T extends ParticleOptions> void register(Holder<? extends ParticleType<T>> particleType, ParticleProvider<T> provider) {
+                throw new UnsupportedOperationException("Particle provider registration is not supported on Forge.");
+            }
+        });
     }
 
     @Override
@@ -111,7 +127,7 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
 
     @Override
     public void rangeSelectItemModelProperties(String namespace, Consumer<BalmRangeSelectItemModelPropertyRegistrar> initializer) {
-        initializer.accept(ForgeBalmRangeSelectItemModelPropertyRegistrar.INSTANCE);
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, ForgeBalmRangeSelectItemModelPropertyRegistrar.class));
     }
 
     @Override

@@ -19,15 +19,15 @@ public class ChatComponentMixin {
     @Shadow
     private Minecraft minecraft;
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"), cancellable = true)
-    public void extractRenderStatePre(GuiGraphicsExtractor graphics, Font par2, int par3, int par4, int par5, ChatComponent.DisplayMode par6, boolean par7, CallbackInfo ci) {
-            if (!ForgeBalmSupplementalClientEvents.RENDER_GUI_CHAT_PRE.invoker().shouldRender(graphics, minecraft.getWindow())) {
-                ci.cancel();
-            }
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"), cancellable = true)
+    public void extractRenderStatePre(GuiGraphicsExtractor graphics, Font font, int ticks, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
+        if (!ForgeBalmSupplementalClientEvents.RENDER_GUI_CHAT_PRE.invoker().shouldRender(graphics, minecraft.getWindow())) {
+            ci.cancel();
+        }
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("TAIL"))
-    public void extractRenderStatePost(GuiGraphicsExtractor graphics, Font par2, int par3, int par4, int par5, ChatComponent.DisplayMode par6, boolean par7, CallbackInfo ci) {
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("TAIL"))
+    public void extractRenderStatePost(GuiGraphicsExtractor graphics, Font font, int ticks, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
         ForgeBalmSupplementalClientEvents.RENDER_GUI_CHAT_POST.invoker().afterRender(graphics, minecraft.getWindow());
     }
 }

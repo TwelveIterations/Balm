@@ -8,7 +8,6 @@
   ],
   "client": [
     "MinecraftMixin",
-    "RangeSelectItemModelPropertiesAccessor",
     "ScreenMixin",
     "BossHealthOverlayMixin",
     "ChatComponentMixin",
