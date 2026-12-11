@@ -8,7 +8,6 @@ import net.blay09.mods.balm.platform.ModInfo;
 import net.blay09.mods.balm.platform.resources.ModResource;
 import net.blay09.mods.balm.platform.resources.ModResourceVisitor;
 import net.blay09.mods.balm.platform.resources.internal.PathModResource;
-import net.minecraft.SharedConstants;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -62,7 +61,7 @@ public class ForgeBalmPlatform implements BalmPlatform {
 
     @Override
     public boolean isDevelopmentEnvironment() {
-        return SharedConstants.IS_RUNNING_IN_IDE;
+        return !FMLEnvironment.production;
     }
 
     @Override

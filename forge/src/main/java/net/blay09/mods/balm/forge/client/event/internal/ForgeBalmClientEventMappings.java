@@ -36,9 +36,9 @@ public class ForgeBalmClientEventMappings extends ForgeBalmEventMappings {
             orig.setNewScreen(it.modifyScreen(orig.getNewScreen()));
             return false;
         }));
-        bindSimple(ScreenCallback.Render.BEFORE, ScreenEvent.Render.Pre.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick()));
-        bindSimple(ScreenCallback.Render.AFTER_BACKGROUND, ScreenEvent.Render.BackgroundRendered.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics(), 0, 0, 0)); // TODO
-        bindSimple(ScreenCallback.Render.AFTER, ScreenEvent.Render.Post.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick()));
+        bindSimple(ScreenCallback.Render.BEFORE, ScreenEvent.Render.Pre.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics()));
+        bindSimple(ScreenCallback.Render.AFTER_BACKGROUND, ScreenEvent.Render.BackgroundRendered.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics()));
+        bindSimple(ScreenCallback.Render.AFTER, ScreenEvent.Render.Post.BUS, (event, it) -> it.render(event.getScreen(), event.getGuiGraphics()));
         bindCancelable(ScreenCallback.KeyPress.Before.EVENT, ScreenEvent.KeyPressed.Pre.BUS, (event, it) -> it.keyPressed(event.getScreen(), event.getInfo()));
         bindSimple(ScreenCallback.KeyPress.After.EVENT, ScreenEvent.KeyPressed.Post.BUS, (event, it) -> it.afterKeyPressed(event.getScreen(), event.getInfo()));
         bindCancelable(ScreenCallback.KeyRelease.Before.EVENT, ScreenEvent.KeyReleased.Pre.BUS, (event, it) -> it.keyReleased(event.getScreen(), event.getInfo()));

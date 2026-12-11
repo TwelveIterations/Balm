@@ -24,7 +24,6 @@ import net.blay09.mods.balm.forge.client.color.block.internal.ForgeBalmBlockColo
 import net.blay09.mods.balm.forge.client.event.internal.ForgeBalmClientEventMappings;
 import net.blay09.mods.balm.forge.client.gui.screens.inventory.internal.ForgeBalmMenuScreenRegistrar;
 import net.blay09.mods.balm.forge.client.model.geom.internal.ForgeBalmModelLayerRegistrar;
-import net.blay09.mods.balm.forge.client.particle.internal.ForgeBalmParticleProviderRegistrar;
 import net.blay09.mods.balm.forge.client.renderer.block.model.internal.ForgeBalmBlockStateModelRegistrar;
 import net.blay09.mods.balm.forge.client.renderer.blockentity.internal.ForgeBalmBlockEntityRendererRegistrar;
 import net.blay09.mods.balm.forge.client.renderer.entity.internal.ForgeBalmEntityRendererRegistrar;
@@ -35,7 +34,6 @@ import net.blay09.mods.balm.server.packs.resources.BalmClientResourceReloadListe
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 import java.util.function.Consumer;
 
@@ -63,12 +61,12 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
 
     @Override
     public void blockEntityRenderers(String namespace, Consumer<BalmBlockEntityRendererRegistrar> initializer) {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener((event) -> initializer.accept(new ForgeBalmBlockEntityRendererRegistrar(event)));
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, ForgeBalmBlockEntityRendererRegistrar.class));
     }
 
     @Override
     public void entityRenderers(String namespace, Consumer<BalmEntityRendererRegistrar> initializer) {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener((event) -> initializer.accept(new ForgeBalmEntityRendererRegistrar(event)));
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, ForgeBalmEntityRendererRegistrar.class));
     }
 
     @Override
@@ -78,11 +76,7 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
 
     @Override
     public void menuScreens(String namespace, Consumer<BalmMenuScreenRegistrar> initializer) {
-        final var busGroup = ModBusEventRegisters.getBusGroup(namespace);
-        FMLClientSetupEvent.getBus(busGroup)
-                .addListener((event)
-                        -> event.enqueueWork(() ->
-                        initializer.accept(ForgeBalmMenuScreenRegistrar.INSTANCE)));
+        initializer.accept(ModBusEventRegisters.getRegistrations(namespace, ForgeBalmMenuScreenRegistrar.class));
     }
 
     @Override
@@ -102,7 +96,7 @@ public class ForgeBalmClientRuntime extends CommonBalmClientRuntime<ForgeLoadCon
 
     @Override
     public void particleProviders(String namespace, Consumer<BalmParticleProviderRegistrar> initializer) {
-        RegisterParticleProvidersEvent.BUS.addListener(event -> initializer.accept(new ForgeBalmParticleProviderRegistrar(event)));
+        throw new UnsupportedOperationException("Particle provider registration is not supported on Forge.");
     }
 
     @Override
