@@ -8,15 +8,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import java.util.function.Supplier;
 
 public class NeoForgeBalmBlockEntityRendererRegistrar implements BalmBlockEntityRendererRegistrar, ModBusEventRegister {
-    private final DeferredClientRegister.BlockEntityRenderers deferredRegister;
+    private final DependentDeferredRegister.BlockEntityRenderers deferredRegister;
 
     public NeoForgeBalmBlockEntityRendererRegistrar(String namespace) {
-        deferredRegister = new DeferredClientRegister.BlockEntityRenderers(namespace);
+        deferredRegister = DependentDeferredRegister.createBlockEntityRenderers(namespace);
     }
 
     @Override

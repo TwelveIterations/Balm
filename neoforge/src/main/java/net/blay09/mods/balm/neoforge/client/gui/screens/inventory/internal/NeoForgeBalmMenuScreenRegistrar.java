@@ -10,16 +10,16 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import java.util.function.Supplier;
 
 public class NeoForgeBalmMenuScreenRegistrar implements BalmMenuScreenRegistrar, ModBusEventRegister {
 
-    private final DeferredClientRegister.MenuScreen deferredRegister;
+    private final DependentDeferredRegister.MenuScreen deferredRegister;
 
     public NeoForgeBalmMenuScreenRegistrar(String namespace) {
-        deferredRegister = new DeferredClientRegister.MenuScreen(namespace);
+        deferredRegister = DependentDeferredRegister.createMenuScreens(namespace);
     }
 
     @Override

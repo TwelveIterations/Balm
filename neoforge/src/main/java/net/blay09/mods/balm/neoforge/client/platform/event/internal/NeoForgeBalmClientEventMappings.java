@@ -9,7 +9,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -72,31 +72,31 @@ public class NeoForgeBalmClientEventMappings extends NeoForgeBalmEventMappings {
             }
         });
         bindCancelable(RenderCallback.Hand.EVENT, RenderHandEvent.class, (event, it) -> !it.shouldRender(event.getHand(), event.getItemStack(), event.getSwingProgress()));
-        bindCancelable(RenderCallback.Gui.BEFORE, RenderGuiEvent.Pre.class, (event, it) -> !it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindSimple(RenderCallback.Gui.AFTER, RenderGuiEvent.Post.class, (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.Health.BEFORE, RenderGuiLayerEvent.Pre.class,
-                event -> VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName()),
+        bindCancelable(RenderCallback.Gui.BEFORE, RenderHudEvent.Pre.class, (event, it) -> !it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
+        bindSimple(RenderCallback.Gui.AFTER, RenderHudEvent.Post.class, (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
+        bindFiltered(RenderCallback.Gui.Health.BEFORE, RenderHudLayerEvent.Pre.class,
+                event -> VanillaHudLayers.PLAYER_HEALTH.equals(event.getName()),
                 (event, it) -> it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.Health.AFTER, RenderGuiLayerEvent.Post.class,
-                event -> VanillaGuiLayers.PLAYER_HEALTH.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.Health.AFTER, RenderHudLayerEvent.Post.class,
+                event -> VanillaHudLayers.PLAYER_HEALTH.equals(event.getName()),
                 (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.Chat.BEFORE, RenderGuiLayerEvent.Pre.class,
-                event -> VanillaGuiLayers.CHAT.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.Chat.BEFORE, RenderHudLayerEvent.Pre.class,
+                event -> VanillaHudLayers.CHAT.equals(event.getName()),
                 (event, it) -> it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.Chat.AFTER, RenderGuiLayerEvent.Post.class,
-                event -> VanillaGuiLayers.CHAT.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.Chat.AFTER, RenderHudLayerEvent.Post.class,
+                event -> VanillaHudLayers.CHAT.equals(event.getName()),
                 (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.BossInfo.BEFORE, RenderGuiLayerEvent.Pre.class,
-                event -> VanillaGuiLayers.BOSS_OVERLAY.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.BossInfo.BEFORE, RenderHudLayerEvent.Pre.class,
+                event -> VanillaHudLayers.BOSS_OVERLAY.equals(event.getName()),
                 (event, it) -> it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.BossInfo.AFTER, RenderGuiLayerEvent.Post.class,
-                event -> VanillaGuiLayers.BOSS_OVERLAY.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.BossInfo.AFTER, RenderHudLayerEvent.Post.class,
+                event -> VanillaHudLayers.BOSS_OVERLAY.equals(event.getName()),
                 (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.PlayerList.BEFORE, RenderGuiLayerEvent.Pre.class,
-                event -> VanillaGuiLayers.TAB_LIST.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.PlayerList.BEFORE, RenderHudLayerEvent.Pre.class,
+                event -> VanillaHudLayers.TAB_LIST.equals(event.getName()),
                 (event, it) -> it.shouldRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
-        bindFiltered(RenderCallback.Gui.PlayerList.AFTER, RenderGuiLayerEvent.Post.class,
-                event -> VanillaGuiLayers.TAB_LIST.equals(event.getName()),
+        bindFiltered(RenderCallback.Gui.PlayerList.AFTER, RenderHudLayerEvent.Post.class,
+                event -> VanillaHudLayers.TAB_LIST.equals(event.getName()),
                 (event, it) -> it.afterRender(event.getGuiGraphics(), Minecraft.getInstance().getWindow()));
         RenderCallback.Gui.Debug.BEFORE.configureMapping(BalmSupplementalClientEvents.RENDER_GUI_DEBUG_PRE::register);
         RenderCallback.Gui.Debug.AFTER.configureMapping(BalmSupplementalClientEvents.RENDER_GUI_DEBUG_POST::register);

@@ -9,15 +9,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 import java.util.function.Function;
 
 public class NeoForgeBalmParticleProviderRegistrar implements BalmParticleProviderRegistrar, ModBusEventRegister {
-    private final DeferredClientRegister.ParticleProviders deferredRegister;
+    private final DependentDeferredRegister.ParticleProviders deferredRegister;
 
     public NeoForgeBalmParticleProviderRegistrar(String namespace) {
-        deferredRegister = new DeferredClientRegister.ParticleProviders(namespace);
+        deferredRegister = DependentDeferredRegister.createParticleProviders(namespace);
     }
 
     @Override
