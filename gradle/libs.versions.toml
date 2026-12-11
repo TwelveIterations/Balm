@@ -1,11 +1,11 @@
 [versions]
 minecraft = "26.4"
 neoForm = "26.4-1"
-neoForge = "26.4.0.0-beta"
-forge = "66.1.9"
+neoForge = "26.4.0.19-beta"
+forge = "67.0.2"
 fabricApi = "0.169.2+26.4"
 fabricLoader = "0.20.1"
-kuma = "26.4.0.1"
+kuma = "26.4.0.3"
 ftbUltimine = "26.1.0.1-SNAPSHOT"
 
 [libraries]
