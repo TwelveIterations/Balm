@@ -45,22 +45,24 @@ public class FabricBalmHooks implements BalmHooks {
 
     @Override
     public CompoundTag getPersistentData(Entity entity) {
-        var balmData = ((BalmDataHolder) entity).balm$getFabricBalmData();
-        if (balmData.isEmpty()) {
+        final var balmDataHolder = (BalmDataHolder) entity;
+        final var fabricData = balmDataHolder.balm$getFabricBalmData();
+        if (fabricData.isEmpty()) {
             // If we have no data, try to import from NeoForge in case the world was migrated
-            balmData = ((BalmDataHolder) entity).balm$getNeoForgeBalmData();
-            if (!balmData.isEmpty()) {
-                ((BalmDataHolder) entity).balm$setFabricBalmData(balmData);
+            final var neoForgeData = balmDataHolder.balm$getNeoForgeBalmData();
+            if (!neoForgeData.isEmpty()) {
+                balmDataHolder.balm$setFabricBalmData(neoForgeData);
+                return neoForgeData;
             }
-        }
-        if (balmData.isEmpty()) {
+
             // If we still have no data, try to import from Forge in case the world was migrated
-            balmData = ((BalmDataHolder) entity).balm$getForgeBalmData();
-            if (!balmData.isEmpty()) {
-                ((BalmDataHolder) entity).balm$setFabricBalmData(balmData);
+            final var forgeData = balmDataHolder.balm$getForgeBalmData();
+            if (!forgeData.isEmpty()) {
+                balmDataHolder.balm$setFabricBalmData(forgeData);
+                return forgeData;
             }
         }
-        return balmData;
+        return fabricData;
     }
 
     @Override
