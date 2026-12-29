@@ -79,9 +79,10 @@ public class NeoForgeBalmHooks implements BalmHooks {
             // If we still have no data, try to import from Forge in case the world was migrated
             balmData = ((BalmEntity) entity).getForgeBalmData();
         }
-        if (!balmData.isEmpty()) {
-            persistentData.put("BalmData", balmData);
-        }
+
+        // We write BalmData here even if it's empty, otherwise consumer writes to it will go to the void.
+        // This matches NeoForge behavior where persistent data is written regardless once it's been accessed once.
+        persistentData.put("BalmData", balmData);
 
         return balmData;
     }
